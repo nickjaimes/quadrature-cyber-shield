@@ -12,4 +12,4 @@ The first question every arrival must answer is a binary one: *whole or broken, 
 ## Verdict words
 `PASS` · `STOPPED AT THE WALL` · `UNKNOWN — HELD FOR THE FOUNDER`
 
-*Design record — QUENNE Initiative. Not working software; an honest design seed.*
+*Working since Dec 26, 2026 — this shield runs in the Working Wall (index.html); build record in docs/WORKING.md. Design record — QUENNE Initiative.*
