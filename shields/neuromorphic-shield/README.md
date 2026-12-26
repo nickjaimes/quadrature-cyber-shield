@@ -12,4 +12,4 @@ A learning system is only as honest as what it keeps. This shield stands between
 ## Verdict words
 `LESSON KEPT` · `LESSON QUARANTINED` · `SOURCE UNMARKED — REFUSED`
 
-*Design record — QUENNE Initiative. Not working software; an honest design seed.*
+*Working since Dec 26, 2026 — this shield runs in the Working Wall (index.html); build record in docs/WORKING.md. Design record — QUENNE Initiative.*
