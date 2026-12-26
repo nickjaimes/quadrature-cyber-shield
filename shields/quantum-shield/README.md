@@ -12,4 +12,4 @@ Before the Quantum core settles a state, many states are possible. The shield wa
 ## Verdict words
 `FIELD CLEAR` · `BRANCH FLAGGED` · `HELD FOR THE FOUNDER`
 
-*Design record — QUENNE Initiative. Not working software; an honest design seed.*
+*Working since Dec 26, 2026 — this shield runs in the Working Wall (index.html); build record in docs/WORKING.md. Design record — QUENNE Initiative.*
