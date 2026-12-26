@@ -15,4 +15,4 @@ Neutralize what reaches your wall. **Never chase the signal home.**
 ## Verdict words
 `SIGNAL TRUE` · `SIGNAL STOPPED` · `SIGNAL UNKNOWN — HELD`
 
-*Design record — QUENNE Initiative. Not working software; an honest design seed.*
+*Working since Dec 26, 2026 — this shield runs in the Working Wall (index.html); build record in docs/WORKING.md. Design record — QUENNE Initiative.*
