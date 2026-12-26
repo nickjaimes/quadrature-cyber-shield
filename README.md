@@ -27,7 +27,18 @@ A shield's duty ends at its own wall. It does not hunt, it does not strike back,
 
 ## Honest status
 
-**SEED — design record.** This repository holds the design, the doctrine, and the shield map. It is **not** working security software, and it never claims to be. In the QUENNE house, words stay true:
+**WORKING v1 — tested.** The shield wall now runs: [`index.html`](index.html) is a single-page working wall where each shield does a real job on the visitor's own device —
+
+- **Binary Shield** checks links (shape, look-alikes, hidden destinations) and fingerprints files (SHA-256), comparing against a known fingerprint.
+- **Quantum Shield** surveys a password's field of possibilities (true entropy math) and flags the weak branches.
+- **Photonic Shield** reads a message as a signal and stops scam-shaped signals at the wall.
+- **Neuromorphic Shield** weighs every new lesson against the kept memory: agreements are kept, contradictions are quarantined for the Founder's eye, unmarked sources are refused.
+
+Every verdict is written once into **the Wall Record** on the page. Nothing typed or picked is sent anywhere — all checks run on-device. The build record and its 17 passing tests live in [docs/WORKING.md](docs/WORKING.md).
+
+What stays true: the four cores (Binary · Quantum · Photonic · Neuromorphic) are the Founder's **design architecture**. This page is their shield wall made real in ordinary web code — no special hardware is claimed, and no shield here ever says "100% safe": the strongest true verdict is *"no danger signs found."*
+
+In the QUENNE house, words stay true:
 
 - *Design* means a design record.
 - *Built* means a build record exists.
