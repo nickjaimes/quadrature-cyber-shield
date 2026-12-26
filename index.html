@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUADRACORE-CYBER-SHIELDS — The Working Wall</title>
+<style>
+  :root{
+    --navy:#050B24; --navy2:#0A1533; --panel:#0D1B3E; --gold:#C9A227; --gold-l:#ECD27C;
+    --ink:#F4F1E6; --muted:#B9C2D9; --good:#3ECF6E; --bad:#FF5A4D; --hold:#FFC94D;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--navy); color:var(--ink); font-family:Verdana, Geneva, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; font-size:19px; line-height:1.55; padding:18px 14px 60px;}
+  .wrap{max-width:880px; margin:0 auto;}
+  header{border:3px solid var(--gold); border-radius:16px; background:var(--navy2); padding:26px 20px; text-align:center;}
+  header h1{color:var(--gold-l); font-size:30px; letter-spacing:1px;}
+  header .sub{color:var(--ink); font-size:21px; margin-top:8px; font-weight:bold;}
+  header .law{color:var(--gold-l); font-size:19px; margin-top:12px; font-style:italic;}
+  .langbar{display:flex; justify-content:center; gap:10px; margin:18px 0 4px;}
+  .langbar button{background:var(--panel); color:var(--ink); border:2px solid var(--gold); border-radius:12px; font-size:19px; font-weight:bold; padding:10px 22px; cursor:pointer;}
+  .langbar button.on{background:var(--gold); color:#14100A;}
+  section.shield{border:2px solid var(--gold); border-radius:16px; background:var(--panel); padding:22px 20px; margin-top:22px;}
+  section.shield h2{color:var(--gold-l); font-size:25px;}
+  section.shield .pos{color:var(--gold-l); font-size:17px; font-weight:bold; letter-spacing:1px;}
+  section.shield .duty{color:var(--muted); font-size:18px; margin:8px 0 14px;}
+  label{display:block; font-size:18px; font-weight:bold; margin:14px 0 6px;}
+  input[type=text], input[type=password], textarea, input[type=file]{
+    width:100%; background:#081026; color:var(--ink); border:2px solid #44548A; border-radius:10px;
+    font-size:19px; padding:12px; font-family:inherit;}
+  textarea{min-height:96px;}
+  button.act{background:var(--gold); color:#14100A; border:none; border-radius:12px; font-size:20px; font-weight:bold; padding:14px 26px; cursor:pointer; margin-top:14px; width:100%;}
+  button.small{width:auto; font-size:17px; padding:10px 18px; margin-right:8px;}
+  button.ghost{background:transparent; color:var(--gold-l); border:2px solid var(--gold);}
+  .verdict{margin-top:16px; border-radius:12px; padding:16px; font-size:20px; font-weight:bold; display:none;}
+  .verdict.good{display:block; background:#0E2E1A; border:2px solid var(--good); color:#CFF5DA;}
+  .verdict.bad{display:block; background:#33110D; border:2px solid var(--bad); color:#FFD9D4;}
+  .verdict.hold{display:block; background:#33270B; border:2px solid var(--hold); color:#FFEDBE;}
+  .detail{font-size:17px; font-weight:normal; margin-top:8px; color:var(--ink);}
+  .detail li{margin-left:22px;}
+  .hashbox{word-break:break-all; font-family:monospace; font-size:16px; background:#081026; border-radius:8px; padding:10px; margin-top:8px;}
+  #record{border:2px solid var(--gold); border-radius:16px; background:var(--navy2); padding:22px 20px; margin-top:26px;}
+  #record h2{color:var(--gold-l); font-size:24px;}
+  #recordList{margin-top:12px; font-size:17px;}
+  #recordList .row{border-top:1px solid #2A3A66; padding:9px 2px;}
+  #recordList .t{color:var(--muted); font-size:15px;}
+  .memoryList{margin-top:10px; font-size:17px;}
+  .memoryList .row{border-top:1px solid #2A3A66; padding:8px 2px;}
+  footer{margin-top:30px; text-align:center; color:var(--muted); font-size:16px;}
+  footer .honest{border:1px solid #44548A; border-radius:12px; padding:14px; background:#081026;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>QUADRACORE-CYBER-SHIELDS</h1>
+  <div class="sub" data-i="sub">The Working Wall — four shields, one wall</div>
+  <div class="law" data-i="law">“Neutralize what reaches your wall. Never chase beyond it.”</div>
+  <div class="langbar">
+    <button id="btnEN" class="on" onclick="setLang('en')">ENGLISH</button>
+    <button id="btnJP" onclick="setLang('jp')">日本語</button>
+  </div>
+</header>
+
+<!-- ============ BINARY SHIELD ============ -->
+<section class="shield" id="binary">
+  <div class="pos" data-i="b_pos">POSITION ONE — THE GATE</div>
+  <h2>🛡️ <span data-i="b_name">Binary Shield</span></h2>
+  <p class="duty" data-i="b_duty">Every arrival answers one question first: whole or broken, expected or strange, matching or changed?</p>
+
+  <label data-i="b_link_l">Check a link</label>
+  <input type="text" id="linkIn" placeholder="https://...">
+  <button class="act" onclick="runLink()" data-i="b_link_b">CHECK THE LINK</button>
+  <div class="verdict" id="linkVerdict"></div>
+
+  <label data-i="b_file_l">Fingerprint a file (SHA-256)</label>
+  <input type="file" id="fileIn">
+  <div class="hashbox" id="hashOut" style="display:none"></div>
+  <label data-i="b_cmp_l">Compare with a known fingerprint (paste one)</label>
+  <input type="text" id="cmpIn" placeholder="SHA-256...">
+  <button class="act" onclick="runCompare()" data-i="b_cmp_b">COMPARE</button>
+  <div class="verdict" id="cmpVerdict"></div>
+</section>
+
+<!-- ============ QUANTUM SHIELD ============ -->
+<section class="shield" id="quantum">
+  <div class="pos" data-i="q_pos">POSITION TWO — THE FIELD OF POSSIBILITIES</div>
+  <h2>🛡️ <span data-i="q_name">Quantum Shield</span></h2>
+  <p class="duty" data-i="q_duty">Before a password settles, the shield surveys the whole field of guesses an attacker must cross — and flags the weak branches.</p>
+
+  <label data-i="q_pw_l">Test a password or passphrase</label>
+  <input type="password" id="pwIn" placeholder="••••••••">
+  <button class="act" onclick="runPw()" data-i="q_pw_b">SURVEY THE FIELD</button>
+  <div class="verdict" id="pwVerdict"></div>
+</section>
+
+<!-- ============ PHOTONIC SHIELD ============ -->
+<section class="shield" id="photonic">
+  <div class="pos" data-i="p_pos">POSITION THREE — THE SIGNAL PATH</div>
+  <h2>🛡️ <span data-i="p_name">Photonic Shield</span></h2>
+  <p class="duty" data-i="p_duty">A message is checked as a signal: its source story, its shape, its consistency. A signal that changes its story mid-path stops at the wall.</p>
+
+  <label data-i="p_msg_l">Check a message (email, text, chat)</label>
+  <textarea id="msgIn" placeholder="..."></textarea>
+  <button class="act" onclick="runMsg()" data-i="p_msg_b">CHECK THE SIGNAL</button>
+  <div class="verdict" id="msgVerdict"></div>
+</section>
+
+<!-- ============ NEUROMORPHIC SHIELD ============ -->
+<section class="shield" id="neuro">
+  <div class="pos" data-i="n_pos">POSITION FOUR — THE LEARNING MEMORY</div>
+  <h2>🛡️ <span data-i="n_name">Neuromorphic Shield</span></h2>
+  <p class="duty" data-i="n_duty">Every new lesson is weighed against the kept memory before it is learned. A lesson that contradicts the honest record is quarantined for the Founder's eye. A lesson with no source named is refused.</p>
+
+  <label data-i="n_lesson_l">A new lesson</label>
+  <textarea id="lessonIn" placeholder="..."></textarea>
+  <label data-i="n_src_l">Its source (who or what taught it)</label>
+  <input type="text" id="srcIn" placeholder="...">
+  <button class="act" onclick="runLesson()" data-i="n_b">WEIGH THE LESSON</button>
+  <div class="verdict" id="lessonVerdict"></div>
+  <div id="quarantineBox"></div>
+
+  <label data-i="n_mem_l">The kept memory (this device only)</label>
+  <div class="memoryList" id="memoryList"></div>
+</section>
+
+<!-- ============ THE WALL RECORD ============ -->
+<div id="record">
+  <h2>📜 <span data-i="r_name">The Wall Record</span></h2>
+  <p style="color:var(--muted); font-size:17px;" data-i="r_duty">Every verdict of every shield, written once, in plain words — on this device only.</p>
+  <div id="recordList"></div>
+  <button class="act ghost small" onclick="clearRecord()" data-i="r_clear">CLEAR THE RECORD</button>
+</div>
+
+<footer>
+  <div class="honest" data-i="honest">WORKING SOFTWARE v1 — These four shields run real checks on this device. Nothing you type or pick is sent anywhere. The four cores (Binary · Quantum · Photonic · Neuromorphic) are the Founder's design architecture; this page is their shield wall made real in ordinary web code — no special hardware is claimed. No shield here ever says “100% safe”: the strongest true verdict is “no danger signs found.”</div>
+  <p style="margin-top:14px;">QUENNE Initiative · Founder: Nicolas E. Santiago · Asaka City, Japan</p>
+</footer>
+
+</div>
+<script>
+"use strict";
+// ================= SHIELD LOGIC START (pure — tested) =================
+function checkLink(raw){
+  var notes = [], hard = [], soft = [];
+  var s = (raw || "").trim();
+  if(!s) return {verdict:"UNKNOWN", notes:["Nothing was given to the gate."]};
+  var u;
+  try { u = new URL(s); }
+  catch(e){ try { u = new URL("https://" + s); } catch(e2){ return {verdict:"STOPPED", notes:["This link is broken — it cannot even be read as an address."]}; } }
+  var host = u.hostname.toLowerCase();
+  if(!/^[a-z0-9.\-]+$/.test(host) || (host.indexOf(".") === -1 && !/^\d+\.\d+\.\d+\.\d+$/.test(host))) return {verdict:"STOPPED", notes:["This link is broken — its address has a shape no true address has."]};
+  if(/^\d+\.\d+\.\d+\.\d+$/.test(host)) hard.push("The address is a bare number (IP address), not a name — real services use names.");
+  if(s.indexOf("@") !== -1 && s.indexOf("@") > s.indexOf("://")) hard.push("The link hides an @ sign — the true destination may be after it.");
+  if(host.indexOf("xn--") !== -1) hard.push("The name uses punycode (xn--) — a classic mask for look-alike names.");
+  var brands = ["paypal","apple","amazon","google","microsoft","rakuten","yahoo","mizuho","mufg","smbc"];
+  var real = {"paypal":"paypal.com","apple":"apple.com","amazon":"amazon.co","google":"google.com","microsoft":"microsoft.com","rakuten":"rakuten.co.jp","yahoo":"yahoo.co.jp","mizuho":"mizuho-bank.co.jp","mufg":"mufg.jp","smbc":"smbc.co.jp"};
+  for(var i=0;i<brands.length;i++){
+    var b = brands[i];
+    if(host.indexOf(b) !== -1 && host !== real[b] && host.slice(-(real[b].length+1)) !== "."+real[b]) hard.push("The name carries “"+b+"” but is not the true "+real[b]+" — a look-alike.");
+  }
+  var shorteners = ["bit.ly","tinyurl.com","t.co","goo.gl","ow.ly","is.gd","buff.ly"];
+  if(shorteners.indexOf(host) !== -1) soft.push("A shortener hides where this link truly goes — the gate cannot judge its destination.");
+  var dots = (host.match(/\./g) || []).length;
+  if(dots >= 3) soft.push("The name has many layers ("+host+") — deep names are often used to bury the true owner.");
+  if(u.protocol !== "https:") soft.push("The link is not https — what travels on it is not sealed.");
+  if(u.username || u.password) hard.push("The link carries a name/password inside it — real services never travel this way.");
+  notes = hard.concat(soft);
+  if(hard.length) return {verdict:"STOPPED", notes:notes};
+  if(soft.length) return {verdict:"UNKNOWN", notes:notes};
+  return {verdict:"PASS", notes:["No danger signs found in the link's shape. (The gate judges shape — it cannot see the page at the other end.)"]};
+}
+
+function checkPassword(pw){
+  pw = pw || "";
+  var notes = [];
+  if(!pw) return {verdict:"HELD", bits:0, notes:["Nothing was given to the field."]};
+  var pool = 0;
+  if(/[a-z]/.test(pw)) pool += 26;
+  if(/[A-Z]/.test(pw)) pool += 26;
+  if(/[0-9]/.test(pw)) pool += 10;
+  if(/[^a-zA-Z0-9]/.test(pw)) pool += 33;
+  if(pool === 0) pool = 1;
+  var bits = Math.round(pw.length * (Math.log(pool)/Math.log(2)));
+  var weak = ["1234","password","qwerty","1111","0000","abc123","letmein","admin","パスワード"];
+  var low = pw.toLowerCase();
+  for(var i=0;i<weak.length;i++){ if(low.indexOf(weak[i]) !== -1){ notes.push("It carries a famous weak pattern (“"+weak[i]+"”) — attackers try these first."); } }
+  if(/(.)\1\1/.test(pw)) notes.push("A character repeats three times or more — repetition shrinks the field.");
+  if(pw.length < 8) notes.push("It is short ("+pw.length+" characters) — length is the strongest wall a password has.");
+  notes.push("The field holds about 2^"+bits+" possible passwords (entropy ≈ "+bits+" bits).");
+  var secs = Math.pow(2, bits) / 1e10;
+  notes.push("At ten billion guesses a second, crossing the whole field takes about "+humanTime(secs)+".");
+  if(notes.length > 2 || bits < 40) return {verdict:"FLAGGED", bits:bits, notes:notes};
+  if(bits < 65) return {verdict:"HELD", bits:bits, notes:notes};
+  return {verdict:"CLEAR", bits:bits, notes:notes};
+}
+function humanTime(secs){
+  if(secs < 1) return "less than a second";
+  if(secs < 120) return Math.round(secs)+" seconds";
+  if(secs < 7200) return Math.round(secs/60)+" minutes";
+  if(secs < 172800) return Math.round(secs/3600)+" hours";
+  if(secs < 63072000) return Math.round(secs/86400)+" days";
+  var years = secs/31557600;
+  if(years < 1000) return Math.round(years)+" years";
+  if(years < 1e6) return Math.round(years/1000)+" thousand years";
+  if(years < 1e9) return Math.round(years/1e6)+" million years";
+  return "longer than the age of the universe";
+}
+
+function checkMessage(text){
+  var t = text || "";
+  var notes = [], score = 0;
+  if(!t.trim()) return {verdict:"UNKNOWN", score:0, notes:["Nothing was given to the signal path."]};
+  var rules = [
+    {re:/(urgent|immediately|right now|act now|within 24 hours|今すぐ|至急|緊急|本日中)/i, w:1, n:"It hurries you — pressure is the oldest trick on the signal path."},
+    {re:/(won|winner|prize|free money|lottery|当選|賞金|無料で.*(円|ドル)|プレゼント企画)/i, w:1, n:"It promises a prize or free money."},
+    {re:/(suspended|locked|verify your account|will be closed|停止|凍結|確認しないと|アカウント.*(停止|ロック))/i, w:1, n:"It threatens your account will be stopped or locked."},
+    {re:/(gift card|wire transfer|send money|pay a fee|振込|送金|ギフトカード|電子マネー)/i, w:2, n:"It asks for money to move in a strange way (cards, wires, transfers)."},
+    {re:/https?:\/\/|www\./i, w:1, n:"It carries a link — the link, not the words, is where the trap usually sits."},
+    {re:/(bank|police|tax office|delivery|銀行|警察|税務署|国税庁|宅配|郵便局)/i, w:1, n:"It borrows the name of a bank, the police, or a delivery service."},
+    {re:/(password|pin code|暗証番号|パスワード|マイナンバー)/i, w:2, n:"It asks about a password, PIN, or personal number — true offices never ask this way."}
+  ];
+  for(var i=0;i<rules.length;i++){ if(rules[i].re.test(t)){ score += rules[i].w; notes.push(rules[i].n); } }
+  if(score >= 3) return {verdict:"STOPPED", score:score, notes:notes};
+  if(score >= 1) return {verdict:"UNKNOWN", score:score, notes:notes};
+  return {verdict:"TRUE", score:0, notes:["No danger signs found in this signal. (The shield reads signs, not hearts — a clean reading is not a promise.)"]};
+}
+
+function tokenize(text){
+  var t = (text || "").toLowerCase();
+  var words = t.split(/[^a-z0-9\u3040-\u30ff\u4e00-\u9faf]+/).filter(function(w){return w.length > 0;});
+  var grams = {};
+  words.forEach(function(w){ grams[w] = 1; if(w.length > 2 && /[\u3040-\u30ff\u4e00-\u9faf]/.test(w)){ for(var i=0;i<w.length-1;i++) grams[w.substr(i,2)] = 1; } });
+  return grams;
+}
+function jaccard(a, b){
+  var ka = Object.keys(a), kb = Object.keys(b), inter = 0;
+  ka.forEach(function(k){ if(b[k]) inter++; });
+  var uni = ka.length + kb.length - inter;
+  return uni === 0 ? 0 : inter/uni;
+}
+var NEG_WORDS = ["not","never","no","don't","dont"];
+var NEG_JP = ["ない","ません","禁止","だめ","ダメ","しない","できない","無い"];
+function hasNeg(text){
+  var t = (text || "").toLowerCase();
+  for(var i=0;i<NEG_WORDS.length;i++){ if(new RegExp("\\b"+NEG_WORDS[i]+"\\b").test(t)) return true; }
+  for(var j=0;j<NEG_JP.length;j++){ if(t.indexOf(NEG_JP[j]) !== -1) return true; }
+  return false;
+}
+function weighLesson(text, source, memory){
+  if(!(source || "").trim()) return {verdict:"REFUSED", notes:["No source was named. The shield never learns from an unmarked source."]};
+  if(!(text || "").trim()) return {verdict:"REFUSED", notes:["The lesson itself is empty."]};
+  var g = tokenize(text), neg = hasNeg(text);
+  var best = 0, bestLesson = null;
+  (memory || []).forEach(function(m){ var j = jaccard(g, tokenize(m.text)); if(j > best){ best = j; bestLesson = m; } });
+  if(bestLesson && best >= 0.30 && hasNeg(bestLesson.text) !== neg){
+    return {verdict:"QUARANTINED", against:bestLesson.text, notes:["This lesson speaks against a kept lesson — “"+bestLesson.text+"” — on the same ground (match "+Math.round(best*100)+"%), with the opposite direction. It is held for the Founder's eye, not absorbed."]};
+  }
+  if(bestLesson && best >= 0.30) return {verdict:"KEPT", notes:["It stands in agreement with the kept record (closest match "+Math.round(best*100)+"%: “"+bestLesson.text+"”). Weighed and kept."]};
+  return {verdict:"KEPT", notes:["No contradiction with the kept memory was found. Weighed and kept, with its source on the record."]};
+}
+// ================= SHIELD LOGIC END =================
+
+// ================= language =================
+var I = {
+en:{sub:"The Working Wall — four shields, one wall", law:"“Neutralize what reaches your wall. Never chase beyond it.”",
+b_pos:"POSITION ONE — THE GATE", b_name:"Binary Shield", b_duty:"Every arrival answers one question first: whole or broken, expected or strange, matching or changed?",
+b_link_l:"Check a link", b_link_b:"CHECK THE LINK", b_file_l:"Fingerprint a file (SHA-256)", b_cmp_l:"Compare with a known fingerprint (paste one)", b_cmp_b:"COMPARE",
+q_pos:"POSITION TWO — THE FIELD OF POSSIBILITIES", q_name:"Quantum Shield", q_duty:"Before a password settles, the shield surveys the whole field of guesses an attacker must cross — and flags the weak branches.",
+q_pw_l:"Test a password or passphrase", q_pw_b:"SURVEY THE FIELD",
+p_pos:"POSITION THREE — THE SIGNAL PATH", p_name:"Photonic Shield", p_duty:"A message is checked as a signal: its source story, its shape, its consistency. A signal that changes its story mid-path stops at the wall.",
+p_msg_l:"Check a message (email, text, chat)", p_msg_b:"CHECK THE SIGNAL",
+n_pos:"POSITION FOUR — THE LEARNING MEMORY", n_name:"Neuromorphic Shield", n_duty:"Every new lesson is weighed against the kept memory before it is learned. A lesson that contradicts the honest record is quarantined for the Founder's eye. A lesson with no source named is refused.",
+n_lesson_l:"A new lesson", n_src_l:"Its source (who or what taught it)", n_b:"WEIGH THE LESSON", n_mem_l:"The kept memory (this device only)",
+r_name:"The Wall Record", r_duty:"Every verdict of every shield, written once, in plain words — on this device only.", r_clear:"CLEAR THE RECORD",
+honest:"WORKING SOFTWARE v1 — These four shields run real checks on this device. Nothing you type or pick is sent anywhere. The four cores (Binary · Quantum · Photonic · Neuromorphic) are the Founder's design architecture; this page is their shield wall made real in ordinary web code — no special hardware is claimed. No shield here ever says “100% safe”: the strongest true verdict is “no danger signs found.”",
+v_PASS:"PASS", v_STOPPED:"STOPPED AT THE WALL", v_UNKNOWN:"UNKNOWN — HELD FOR THE FOUNDER",
+v_CLEAR:"FIELD CLEAR", v_FLAGGED:"BRANCH FLAGGED", v_HELD:"HELD FOR THE FOUNDER",
+v_TRUE:"SIGNAL TRUE — no danger signs found", v_SSTOP:"SIGNAL STOPPED", v_SIGU:"SIGNAL UNKNOWN — HELD",
+v_KEPT:"LESSON KEPT", v_QUAR:"LESSON QUARANTINED", v_REF:"SOURCE UNMARKED — REFUSED",
+match:"MATCHING — the file is unchanged.", changed:"CHANGED — this file does not match that fingerprint.", nofile:"Pick a file first.", empty:"The record is empty.", nomem:"No lessons kept yet.", keepanyway:"KEEP IT ANYWAY (Founder)", throwaway:"THROW IT AWAY", quar:"QUARANTINED — waiting for the Founder:"},
+jp:{sub:"働く壁 — 四つの盾、一つの壁", law:"「壁に届いたものを止める。壁の外は追わない。」",
+b_pos:"第一の位置 — 門", b_name:"バイナリ・シールド（二進の盾）", b_duty:"到着したものは、まず一つの問いに答えます： 完全か壊れているか、想定内か奇妙か、一致か変化か？",
+b_link_l:"リンクを調べる", b_link_b:"リンクを調べる", b_file_l:"ファイルの指紋を取る (SHA-256)", b_cmp_l:"既知の指紋と比べる（貼り付け）", b_cmp_b:"比べる",
+q_pos:"第二の位置 — 可能性の場", q_name:"クォンタム・シールド（量子の盾）", q_duty:"パスワードが定まる前に、攻撃者が越えなければならない推測の場全体を見渡し、弱い枝に印を付けます。",
+q_pw_l:"パスワード／パスフレーズを試す", q_pw_b:"場を見渡す",
+p_pos:"第三の位置 — 信号の道", p_name:"フォトニック・シールド（光子の盾）", p_duty:"メッセージを信号として調べます： 出どころの話、形、一貫性。途中で話が変わる信号は、壁で止まります。",
+p_msg_l:"メッセージを調べる（メール・SMS・チャット）", p_msg_b:"信号を調べる",
+n_pos:"第四の位置 — 学ぶ記憶", n_name:"ニューロモーフィック・シールド（神経形態の盾）", n_duty:"新しいレッスンは、学ぶ前に、保たれた記憶と比べられます。正直な記録と矛盾するレッスンは、創設者の目のために隔離されます。出どころの無いレッスンは拒否されます。",
+n_lesson_l:"新しいレッスン", n_src_l:"その出どころ（誰が・何が教えたか）", n_b:"レッスンを量る", n_mem_l:"保たれた記憶（この端末のみ）",
+r_name:"壁の記録", r_duty:"四つの盾のすべての判定を、一度だけ、平易な言葉で — この端末の中だけに記録します。", r_clear:"記録を消す",
+honest:"働くソフトウェア v1 — 四つの盾はこの端末の上で本物のチェックを行います。入力したもの・選んだものがどこかへ送られることはありません。四つの核（バイナリ・量子・光子・神経形態）は創設者の設計構造であり、このページはその盾の壁を通常のウェブコードで実現したものです — 特別なハードウェアは主張しません。ここでは「100%安全」とは決して言いません： 最も強い正直な判定は「危険な兆候は見つかりませんでした」です。",
+v_PASS:"通過 (PASS)", v_STOPPED:"壁で停止 (STOPPED AT THE WALL)", v_UNKNOWN:"不明 — 創設者のために保留",
+v_CLEAR:"場は clear（FIELD CLEAR）", v_FLAGGED:"枝に印（BRANCH FLAGGED）", v_HELD:"創設者のために保留",
+v_TRUE:"信号は真 — 危険な兆候なし", v_SSTOP:"信号を停止 (SIGNAL STOPPED)", v_SIGU:"信号は不明 — 保留",
+v_KEPT:"レッスンを保持 (LESSON KEPT)", v_QUAR:"レッスンを隔離 (LESSON QUARANTINED)", v_REF:"出どころ無し — 拒否",
+match:"一致 — ファイルは変わっていません。", changed:"変化あり — その指紋と一致しません。", nofile:"まずファイルを選んでください。", empty:"記録は空です。", nomem:"まだレッスンは保たれていません。", keepanyway:"それでも保つ（創設者）", throwaway:"捨てる", quar:"隔離中 — 創設者の判断待ち："}
+};
+var lang = "en";
+function setLang(l){
+  lang = l;
+  document.querySelectorAll("[data-i]").forEach(function(el){ var k = el.getAttribute("data-i"); if(I[l][k]) el.textContent = I[l][k]; });
+  document.getElementById("btnEN").className = l==="en" ? "on" : "";
+  document.getElementById("btnJP").className = l==="jp" ? "on" : "";
+  renderMemory(); renderRecord();
+}
+function T(k){ return I[lang][k]; }
+
+// ================= record & memory =================
+function load(k, d){ try { return JSON.parse(localStorage.getItem(k)) || d; } catch(e){ return d; } }
+function save(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+function addRecord(shield, verdict, detail){
+  var r = load("qcs-record", []);
+  r.unshift({t:new Date().toLocaleString(), shield:shield, verdict:verdict, detail:detail || ""});
+  if(r.length > 60) r = r.slice(0, 60);
+  save("qcs-record", r); renderRecord();
+}
+function renderRecord(){
+  var r = load("qcs-record", []), el = document.getElementById("recordList");
+  if(!r.length){ el.innerHTML = "<div class='row'>"+T("empty")+"</div>"; return; }
+  el.innerHTML = r.map(function(x){ return "<div class='row'><span class='t'>"+x.t+"</span><br><b>"+x.shield+"</b> — "+x.verdict+(x.detail ? "<br>"+x.detail : "")+"</div>"; }).join("");
+}
+function clearRecord(){ save("qcs-record", []); renderRecord(); }
+function renderMemory(){
+  var m = load("qcs-lessons", []), el = document.getElementById("memoryList");
+  if(!m.length){ el.innerHTML = "<div class='row'>"+T("nomem")+"</div>"; return; }
+  el.innerHTML = m.map(function(x){ return "<div class='row'>“"+x.text+"”<br><span style='color:var(--muted); font-size:15px;'>"+x.source+" · "+x.t+"</span></div>"; }).join("");
+}
+function showVerdict(id, kind, title, notes){
+  var el = document.getElementById(id);
+  el.className = "verdict " + kind;
+  el.innerHTML = title + "<div class='detail'><ul>" + notes.map(function(n){ return "<li>"+n+"</li>"; }).join("") + "</ul></div>";
+}
+
+// ================= runners =================
+function runLink(){
+  var v = checkLink(document.getElementById("linkIn").value);
+  var kind = v.verdict === "PASS" ? "good" : (v.verdict === "STOPPED" ? "bad" : "hold");
+  var title = v.verdict === "PASS" ? T("v_PASS") : (v.verdict === "STOPPED" ? T("v_STOPPED") : T("v_UNKNOWN"));
+  showVerdict("linkVerdict", kind, "🛡️ Binary Shield: " + title, v.notes);
+  addRecord("Binary Shield", title, document.getElementById("linkIn").value.slice(0, 80));
+}
+var lastHash = "";
+document.getElementById("fileIn").addEventListener("change", function(){
+  var f = this.files[0]; if(!f) return;
+  var out = document.getElementById("hashOut");
+  out.style.display = "block"; out.textContent = "…";
+  f.arrayBuffer().then(function(buf){
+    return crypto.subtle.digest("SHA-256", buf);
+  }).then(function(h){
+    var hex = Array.from(new Uint8Array(h)).map(function(b){ return b.toString(16).padStart(2, "0"); }).join("");
+    lastHash = hex;
+    out.textContent = "SHA-256: " + hex;
+    addRecord("Binary Shield", "FINGERPRINT", f.name + " → " + hex.slice(0, 16) + "…");
+  });
+});
+function runCompare(){
+  var known = (document.getElementById("cmpIn").value || "").trim().toLowerCase();
+  var box = document.getElementById("cmpVerdict");
+  if(!lastHash){ showVerdict("cmpVerdict", "hold", T("nofile"), []); return; }
+  if(known && known === lastHash){ showVerdict("cmpVerdict", "good", "🛡️ " + T("match"), []); addRecord("Binary Shield", "MATCHING", lastHash.slice(0,16)+"…"); }
+  else { showVerdict("cmpVerdict", "bad", "🛡️ " + T("changed"), []); addRecord("Binary Shield", "CHANGED", lastHash.slice(0,16)+"…"); }
+}
+function runPw(){
+  var v = checkPassword(document.getElementById("pwIn").value);
+  var kind = v.verdict === "CLEAR" ? "good" : (v.verdict === "FLAGGED" ? "bad" : "hold");
+  var title = v.verdict === "CLEAR" ? T("v_CLEAR") : (v.verdict === "FLAGGED" ? T("v_FLAGGED") : T("v_HELD"));
+  showVerdict("pwVerdict", kind, "🛡️ Quantum Shield: " + title, v.notes);
+  addRecord("Quantum Shield", title, "≈ " + v.bits + " bits");
+}
+function runMsg(){
+  var v = checkMessage(document.getElementById("msgIn").value);
+  var kind = v.verdict === "TRUE" ? "good" : (v.verdict === "STOPPED" ? "bad" : "hold");
+  var title = v.verdict === "TRUE" ? T("v_TRUE") : (v.verdict === "STOPPED" ? T("v_SSTOP") : T("v_SIGU"));
+  showVerdict("msgVerdict", kind, "🛡️ Photonic Shield: " + title, v.notes);
+  addRecord("Photonic Shield", title, "score " + v.score);
+}
+var pendingQuar = null;
+function runLesson(){
+  var text = document.getElementById("lessonIn").value;
+  var src = document.getElementById("srcIn").value;
+  var mem = load("qcs-lessons", []);
+  var v = weighLesson(text, src, mem);
+  var box = document.getElementById("quarantineBox");
+  box.innerHTML = ""; pendingQuar = null;
+  if(v.verdict === "KEPT"){
+    mem.unshift({text:text, source:src, t:new Date().toLocaleString()});
+    save("qcs-lessons", mem); renderMemory();
+    showVerdict("lessonVerdict", "good", "🛡️ " + T("v_KEPT"), v.notes);
+    addRecord("Neuromorphic Shield", T("v_KEPT"), text.slice(0, 80));
+  } else if(v.verdict === "QUARANTINED"){
+    pendingQuar = {text:text, source:src};
+    showVerdict("lessonVerdict", "hold", "🛡️ " + T("v_QUAR"), v.notes);
+    box.innerHTML = "<div style='margin-top:12px;'><b>"+T("quar")+"</b><br>“"+text+"”<br><button class='act small' onclick='founderKeep()'>"+T("keepanyway")+"</button><button class='act small ghost' onclick='founderThrow()'>"+T("throwaway")+"</button></div>";
+    addRecord("Neuromorphic Shield", T("v_QUAR"), text.slice(0, 80));
+  } else {
+    showVerdict("lessonVerdict", "bad", "🛡️ " + T("v_REF"), v.notes);
+    addRecord("Neuromorphic Shield", T("v_REF"), text.slice(0, 80));
+  }
+}
+function founderKeep(){
+  if(!pendingQuar) return;
+  var mem = load("qcs-lessons", []);
+  mem.unshift({text:pendingQuar.text, source:pendingQuar.source + " (Founder kept it)", t:new Date().toLocaleString()});
+  save("qcs-lessons", mem); pendingQuar = null;
+  document.getElementById("quarantineBox").innerHTML = "";
+  showVerdict("lessonVerdict", "good", "🛡️ " + T("v_KEPT"), ["Kept by the Founder's own word."]);
+  renderMemory(); addRecord("Neuromorphic Shield", "KEPT BY FOUNDER", "");
+}
+function founderThrow(){
+  pendingQuar = null;
+  document.getElementById("quarantineBox").innerHTML = "";
+  showVerdict("lessonVerdict", "bad", "🛡️ " + T("throwaway"), ["The quarantined lesson was thrown away. The kept memory is unchanged."]);
+  addRecord("Neuromorphic Shield", "QUARANTINE THROWN AWAY", "");
+}
+renderMemory(); renderRecord();
+</script>
+</body>
+</html>
